@@ -282,7 +282,7 @@
     line-height: 1;
     letter-spacing: -3px;
     font-style: normal;
-    white-space: nowrap;
+    white-space: normal;
   }
   .hero-name span { color: var(--accent); }
   .hero-title {
@@ -539,18 +539,113 @@
   }
   .fade-in {  }
 
-  /* RESPONSIVE */
-  @media (max-width: 768px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
-    #hero { padding: 8rem 1.5rem 4rem; }
-    section { padding: 4rem 1.5rem; }
-    #skills, #training, #certifications, #contact { padding-left: 1.5rem; padding-right: 1.5rem; }
-    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  /* ── RESPONSIVE ─────────────────────────────────────────────── */
+
+  /* Remove fixed heights on mobile so content doesn't get cut off */
+  @media (max-width: 1024px) {
+    section,
+    #hero, #skills, #training, #certifications {
+      height: auto;
+      min-height: 100vh;
+      overflow: visible;
+    }
+    #skills, #training, #certifications {
+      padding: 4rem 3rem;
+    }
+    section { padding: 4rem 3rem; }
+    .hero-name { white-space: normal; letter-spacing: -2px; }
+  }
+
+  /* Tablet */
+  @media (max-width: 900px) {
+    nav { gap: 1.2rem; padding: 1rem 2rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.72rem; letter-spacing: 1px; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
     .skills-grid { grid-template-columns: 1fr; }
-    .hero-stats { gap: 1.5rem; }
-    .edu-card { flex-direction: column; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; }
+    .hero-name { font-size: clamp(2.8rem, 8vw, 5rem); letter-spacing: -2px; }
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    html { scroll-snap-type: none; font-size: 16px; }
+
+    /* Nav — hamburger style, hide links */
+    nav {
+      padding: 1rem 1.5rem;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+    .nav-links { display: none; }
+    .theme-toggle { margin-left: auto; }
+
+    /* Sections */
+    section,
+    #hero, #skills, #training, #certifications {
+      height: auto;
+      min-height: 100svh;
+      padding: 5rem 1.5rem 3rem;
+      scroll-snap-align: none;
+    }
+
+    /* Hero */
+    #hero { padding: 6rem 1.5rem 3rem; text-align: center; }
+    .hero-name {
+      font-size: clamp(2.4rem, 12vw, 4rem);
+      letter-spacing: -1px;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .hero-title { font-size: 0.75rem; letter-spacing: 2px; }
+    .hero-bio { font-size: 0.85rem; max-width: 100%; }
+    .hero-links { justify-content: center; gap: 0.7rem; }
+    .hero-links .btn { padding: 0.7rem 1.2rem; font-size: 0.75rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; justify-content: center; margin-top: 2.5rem; }
+    .stat-num { font-size: 1.8rem; }
+
+    /* About */
+    .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+
+    /* Skills */
+    .skills-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .skill-card { padding: 1.4rem; }
+
+    /* Projects */
+    .projects-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .project-card { padding: 1.4rem; }
+
+    /* Training */
+    .training-card { padding: 1.4rem; }
+    .training-header { flex-direction: column; }
+
+    /* Education */
+    .edu-card { flex-direction: column; gap: 0.5rem; }
     .edu-meta { text-align: left; }
+
+    /* Certifications */
+    .cert-grid { grid-template-columns: 1fr; gap: 1rem; }
+
+    /* Contact */
+    .contact-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .contact-right { padding: 1.4rem; }
+
+    /* Section titles */
+    .section-title { font-size: clamp(1.8rem, 8vw, 2.5rem); letter-spacing: -1px; }
+
+    /* Footer */
+    footer { padding: 1.5rem 1rem; font-size: 0.65rem; }
+  }
+
+  /* Small phones */
+  @media (max-width: 400px) {
+    .hero-name { font-size: clamp(2rem, 13vw, 3rem); }
+    .hero-links { flex-direction: column; align-items: center; }
+    .hero-links .btn { width: 100%; justify-content: center; }
+    nav { padding: 0.8rem 1rem; }
   }
 </style>
 </head>
@@ -703,7 +798,7 @@
     <div class="hero-title">Data Scientist <span>/ CSE Student</span></div>
     <p class="hero-bio">Turning raw data into actionable insights. Passionate about data analytics, business intelligence, and building end-to-end data solutions.</p>
     <div class="hero-links">
-      <a href="/cdn-cgi/l/email-protection#f58594819d949e9e879c869d9b94c7cdc4c7c5c3b59298949c99db969a98" class="btn btn-primary">Get in Touch</a>
+      <a href="#contact" class="btn btn-primary">Get in Touch</a>
       <a href="https://github.com/pathakkrishna" target="_blank" class="btn btn-outline">GitHub ↗</a>
       <a href="https://www.linkedin.com/in/krishnapathk" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
       <a href="Krishna_Pathak_cv_.pdf" target="_blank" download="Krishna_Pathak_CV.pdf" class="btn btn-outline">CV ↓</a>
@@ -943,6 +1038,24 @@
     <div class="divider"></div>
     <div class="cert-grid">
       <div class="cert-card">
+        <div class="cert-name">Python (Basic)</div>
+        <div class="cert-platform">HackerRank</div>
+        <div class="cert-year">February 09, 2026</div>
+        <a href="https://www.hackerrank.com/certificates/iframe/b6202821629f" target="_blank" class="cert-link">View Certificate ↗</a>
+      </div>
+      <div class="cert-card">
+        <div class="cert-name">Object Oriented Programming</div>
+        <div class="cert-platform">NeoColab</div>
+        <div class="cert-year">December 2025</div>
+        <a href="#" class="cert-link">View Certificate ↗</a>
+      </div>
+      <div class="cert-card">
+        <div class="cert-name">Master Generative AI & Generative AI Tools (ChatGPT & more)</div>
+        <div class="cert-platform">Infosys Springboard</div>
+        <div class="cert-year">August 21, 2025</div>
+        <a href="https://verify.onwingspan.com" target="_blank" class="cert-link">View Certificate ↗</a>
+      </div>
+      <div class="cert-card">
         <div class="cert-name">ChatGPT-4 Prompt Engineering: ChatGPT, Generative AI & LLM</div>
         <div class="cert-platform">Infosys</div>
         <div class="cert-year">August 2025</div>
@@ -952,12 +1065,6 @@
         <div class="cert-name">Java Programming</div>
         <div class="cert-platform">NeoColab</div>
         <div class="cert-year">May 2025</div>
-        <a href="#" class="cert-link">View Certificate ↗</a>
-      </div>
-      <div class="cert-card">
-        <div class="cert-name">Object Oriented Programming</div>
-        <div class="cert-platform">NeoColab</div>
-        <div class="cert-year">December 2025</div>
         <a href="#" class="cert-link">View Certificate ↗</a>
       </div>
       <div class="cert-card">
